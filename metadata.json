@@ -1,0 +1,5 @@
+{
+  "name": "Copy of Student Helper Admin Panel",
+  "description": "A web-based admin panel to manage the Student Helper application. Administrators can manage users, quizzes, transactions, and application settings.",
+  "requestFramePermissions": []
+}
