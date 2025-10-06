@@ -38,7 +38,7 @@ const App: React.FC = () => {
 
   const getTitle = () => {
     const path = location.pathname;
-    if (path.startsWith('/users/')) return 'User Details';
+    if (path.startsWith('/users/')) return 'User Profile';
     
     switch(path) {
       case '/': return 'Dashboard';
@@ -59,11 +59,11 @@ const App: React.FC = () => {
 
   return (
     <DataProvider>
-      <div className="flex h-screen bg-gray-100 font-sans">
-        <Sidebar onLogout={handleLogout} />
+      <div className="flex h-screen bg-slate-100 dark:bg-slate-950 font-sans">
+        <Sidebar />
         <div className="flex-1 flex flex-col overflow-hidden">
-          <Header title={getTitle()} />
-          <main className="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-4 md:p-8">
+          <Header title={getTitle()} onLogout={handleLogout} />
+          <main className="flex-1 overflow-x-hidden overflow-y-auto bg-slate-100 dark:bg-slate-950 p-4 md:p-8">
             <Routes>
               <Route path="/" element={<Dashboard />} />
               <Route path="/users" element={<UserManagement />} />

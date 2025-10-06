@@ -30,30 +30,30 @@ const Login: React.FC<LoginProps> = ({ onLogin, loginError }) => {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-primary-900 font-sans">
-      <div className="w-full max-w-md p-8 space-y-6 bg-white rounded-xl shadow-2xl">
+    <div className="flex items-center justify-center min-h-screen bg-slate-100 dark:bg-gradient-to-br dark:from-slate-950 dark:to-slate-900 font-sans">
+      <div className="w-full max-w-md p-8 space-y-6 bg-white dark:bg-slate-800 rounded-xl shadow-2xl border dark:border-slate-700">
         <div className="text-center">
-            <h2 className="text-3xl font-extrabold text-gray-900">Student Helper</h2>
-            <p className="mt-2 text-sm text-gray-500">Admin Panel Login</p>
+            <h2 className="text-3xl font-extrabold text-slate-900 dark:text-slate-100">Student Helper</h2>
+            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Admin Panel Login</p>
         </div>
         <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
           <div className="space-y-4">
             <div>
-                <label htmlFor="mobile-number" className="text-sm font-medium text-gray-700">Mobile number</label>
+                <label htmlFor="mobile-number" className="text-sm font-medium text-slate-700 dark:text-slate-300">Mobile number</label>
                 <input
                     id="mobile-number"
                     name="mobile"
                     type="tel"
                     autoComplete="tel"
                     required
-                    className="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+                    className="mt-1 appearance-none relative block w-full px-3 py-2 border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 placeholder-slate-500 dark:placeholder-slate-400 text-slate-900 dark:text-slate-200 rounded-md focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
                     placeholder="9749328599"
                     value={mobile}
                     onChange={(e) => setMobile(e.target.value)}
                 />
             </div>
             <div>
-                <label htmlFor="password-input" className="text-sm font-medium text-gray-700">Password</label>
+                <label htmlFor="password-input" className="text-sm font-medium text-slate-700 dark:text-slate-300">Password</label>
                 <div className="relative">
                     <input
                         id="password-input"
@@ -61,7 +61,7 @@ const Login: React.FC<LoginProps> = ({ onLogin, loginError }) => {
                         type={showPassword ? 'text' : 'password'}
                         autoComplete="current-password"
                         required
-                        className="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+                        className="mt-1 appearance-none relative block w-full px-3 py-2 border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 placeholder-slate-500 dark:placeholder-slate-400 text-slate-900 dark:text-slate-200 rounded-md focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
                         placeholder="password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
@@ -69,7 +69,7 @@ const Login: React.FC<LoginProps> = ({ onLogin, loginError }) => {
                      <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600"
+                        className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"
                         aria-label={showPassword ? "Hide password" : "Show password"}
                     >
                         {showPassword ? (
@@ -88,13 +88,13 @@ const Login: React.FC<LoginProps> = ({ onLogin, loginError }) => {
 
           <div className="flex items-center justify-between">
             <div className="flex items-center">
-              <input id="remember-me" name="remember-me" type="checkbox" className="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded" />
-              <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-900">
+              <input id="remember-me" name="remember-me" type="checkbox" className="h-4 w-4 text-primary-600 focus:ring-primary-500 border-slate-300 dark:border-slate-600 rounded" />
+              <label htmlFor="remember-me" className="ml-2 block text-sm text-slate-900 dark:text-slate-300">
                 Remember me
               </label>
             </div>
              <div className="text-sm">
-                <a href="#" className="font-medium text-primary-600 hover:text-primary-500">
+                <a href="#" className="font-medium text-primary-600 hover:text-primary-500 dark:text-primary-400">
                     Forgot your password?
                 </a>
             </div>
@@ -108,7 +108,7 @@ const Login: React.FC<LoginProps> = ({ onLogin, loginError }) => {
               Sign in
             </button>
           </div>
-          <div className="text-center text-xs text-gray-400">
+          <div className="text-center text-xs text-slate-400">
             <p>&copy; 2024 Student Helper. All rights reserved.</p>
           </div>
         </form>

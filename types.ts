@@ -13,6 +13,7 @@ export interface User {
   correctAnswers: number;
   quizzesTaken: number;
   status: UserStatus;
+  isBanned: boolean;
 }
 
 export interface QuizQuestion {
@@ -46,10 +47,23 @@ export interface Transaction {
   screenshotUrl?: string; // For deposits
 }
 
-// FIX: Added the missing AppOfTheDay interface, which was causing an import error.
 export interface AppOfTheDay {
   name: string;
   description: string;
   iconUrl: string;
   targetUrl: string;
+}
+
+export enum NotificationType {
+  NEW_USER = 'NEW_USER',
+  PENDING_DEPOSIT = 'PENDING_DEPOSIT',
+}
+
+export interface Notification {
+    id: string;
+    type: NotificationType;
+    message: string;
+    isRead: boolean;
+    timestamp: string;
+    linkTo?: string;
 }

@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { useMockData } from '../hooks/useMockData';
 import Card from './ui/Card';
@@ -134,35 +133,35 @@ The 'subject' of the question should be the topic provided.`,
 
   return (
     <Card>
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-semibold text-gray-800">Quiz Management</h2>
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+        <h2 className="text-xl font-semibold text-slate-800 dark:text-slate-200">Quiz Management</h2>
         <div className="flex items-center space-x-2">
-            <button onClick={handleOpenAiModal} className="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 flex items-center space-x-2 transition-colors">
+            <button onClick={handleOpenAiModal} className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 flex items-center space-x-2 transition-colors shadow-sm">
                 <SparklesIcon />
                 <span>Generate with AI</span>
             </button>
-            <button onClick={() => handleOpenModal()} className="bg-primary-600 text-white px-4 py-2 rounded-md hover:bg-primary-700">
+            <button onClick={() => handleOpenModal()} className="bg-primary-600 text-white px-4 py-2 rounded-lg hover:bg-primary-700 shadow-sm">
             Add New Question
             </button>
         </div>
       </div>
       <div className="overflow-x-auto">
-        <table className="min-w-full bg-white">
-          <thead className="bg-gray-50">
+        <table className="min-w-full bg-white dark:bg-slate-900">
+          <thead className="bg-slate-50 dark:bg-slate-800">
             <tr>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Question</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Subject</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 dark:text-slate-400 uppercase">Question</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 dark:text-slate-400 uppercase">Subject</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 dark:text-slate-400 uppercase">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-200">
+          <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
             {quizzes.map(quiz => (
-              <tr key={quiz.id}>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 max-w-md truncate">{quiz.question}</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{quiz.subject}</td>
+              <tr key={quiz.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors duration-200">
+                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-900 dark:text-slate-300 max-w-md truncate">{quiz.question}</td>
+                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500 dark:text-slate-400">{quiz.subject}</td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm space-x-2">
-                  <button onClick={() => handleOpenModal(quiz)} className="px-3 py-1 text-sm font-medium text-primary-700 bg-primary-100 rounded-md hover:bg-primary-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition">Edit</button>
-                  <button onClick={() => deleteQuiz(quiz.id)} className="px-3 py-1 text-sm font-medium text-red-700 bg-red-100 rounded-md hover:bg-red-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition">Delete</button>
+                  <button onClick={() => handleOpenModal(quiz)} className="px-3 py-1 text-sm font-medium text-primary-700 bg-primary-100 rounded-md hover:bg-primary-200 dark:bg-primary-900/50 dark:text-primary-300 dark:hover:bg-primary-900/80 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition">Edit</button>
+                  <button onClick={() => deleteQuiz(quiz.id)} className="px-3 py-1 text-sm font-medium text-red-700 bg-red-100 rounded-md hover:bg-red-200 dark:bg-red-900/50 dark:text-red-300 dark:hover:bg-red-900/80 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition">Delete</button>
                 </td>
               </tr>
             ))}
@@ -174,28 +173,28 @@ The 'subject' of the question should be the topic provided.`,
       <Modal isOpen={isModalOpen} onClose={handleCloseModal} title={isEditing ? 'Edit Question' : 'Add New Question'}>
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium">Question</label>
-            <input type="text" name="question" value={currentQuiz.question} onChange={handleChange} className="mt-1 block w-full border-gray-300 rounded-md shadow-sm" />
+            <label className="block text-sm font-medium dark:text-slate-300">Question</label>
+            <input type="text" name="question" value={currentQuiz.question} onChange={handleChange} className="mt-1 block w-full border-slate-300 rounded-md shadow-sm dark:bg-slate-700 dark:border-slate-600 dark:text-white" />
           </div>
           {currentQuiz.options.map((option, index) => (
             <div key={index}>
-              <label className="block text-sm font-medium">{`Option ${index + 1}`}</label>
-              <input type="text" value={option} onChange={(e) => handleOptionChange(index, e.target.value)} className="mt-1 block w-full border-gray-300 rounded-md shadow-sm" />
+              <label className="block text-sm font-medium dark:text-slate-300">{`Option ${index + 1}`}</label>
+              <input type="text" value={option} onChange={(e) => handleOptionChange(index, e.target.value)} className="mt-1 block w-full border-slate-300 rounded-md shadow-sm dark:bg-slate-700 dark:border-slate-600 dark:text-white" />
             </div>
           ))}
           <div>
-            <label className="block text-sm font-medium">Correct Answer</label>
-            <select name="correctAnswer" value={currentQuiz.correctAnswer} onChange={handleChange} className="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+            <label className="block text-sm font-medium dark:text-slate-300">Correct Answer</label>
+            <select name="correctAnswer" value={currentQuiz.correctAnswer} onChange={handleChange} className="mt-1 block w-full border-slate-300 rounded-md shadow-sm dark:bg-slate-700 dark:border-slate-600 dark:text-white">
                 <option value="">Select Correct Answer</option>
                 {currentQuiz.options.map((opt, i) => opt && <option key={i} value={opt}>{opt}</option>)}
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium">Subject</label>
-            <input type="text" name="subject" value={currentQuiz.subject} onChange={handleChange} className="mt-1 block w-full border-gray-300 rounded-md shadow-sm" />
+            <label className="block text-sm font-medium dark:text-slate-300">Subject</label>
+            <input type="text" name="subject" value={currentQuiz.subject} onChange={handleChange} className="mt-1 block w-full border-slate-300 rounded-md shadow-sm dark:bg-slate-700 dark:border-slate-600 dark:text-white" />
           </div>
           <div className="pt-4 flex justify-end space-x-3">
-            <button onClick={handleCloseModal} className="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50">Cancel</button>
+            <button onClick={handleCloseModal} className="bg-white dark:bg-slate-700 py-2 px-4 border border-slate-300 dark:border-slate-500 rounded-md shadow-sm text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-600">Cancel</button>
             <button onClick={handleSubmit} className="bg-primary-600 py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white hover:bg-primary-700">Save</button>
           </div>
         </div>
@@ -206,7 +205,7 @@ The 'subject' of the question should be the topic provided.`,
         <div className="space-y-4">
             {!generatedQuiz && (
                 <div>
-                    <label htmlFor="aiTopic" className="block text-sm font-medium text-gray-700">
+                    <label htmlFor="aiTopic" className="block text-sm font-medium text-slate-700 dark:text-slate-300">
                         Enter a topic
                     </label>
                     <div className="mt-1 flex space-x-2">
@@ -217,7 +216,7 @@ The 'subject' of the question should be the topic provided.`,
                             onChange={(e) => setAiTopic(e.target.value)}
                             placeholder="e.g., The Solar System"
                             disabled={isGenerating}
-                            className="flex-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-primary-500 focus:border-primary-500 disabled:bg-gray-100"
+                            className="flex-1 block w-full border-slate-300 rounded-md shadow-sm focus:ring-primary-500 focus:border-primary-500 disabled:bg-slate-100 dark:bg-slate-700 dark:border-slate-600 dark:text-white dark:disabled:bg-slate-600"
                         />
                          <button
                             onClick={handleGenerateQuiz}
@@ -240,23 +239,23 @@ The 'subject' of the question should be the topic provided.`,
             {aiError && <p className="text-sm text-red-600 bg-red-50 p-3 rounded-md">{aiError}</p>}
             
             {generatedQuiz && (
-                <div className="space-y-4 bg-gray-50 p-4 rounded-lg">
+                <div className="space-y-4 bg-slate-50 dark:bg-slate-700/50 p-4 rounded-lg">
                     <div>
-                        <p className="text-sm font-medium text-gray-500">Question:</p>
-                        <p className="font-semibold text-gray-800">{generatedQuiz.question}</p>
+                        <p className="text-sm font-medium text-slate-500 dark:text-slate-400">Question:</p>
+                        <p className="font-semibold text-slate-800 dark:text-slate-200">{generatedQuiz.question}</p>
                     </div>
                      <div>
-                        <p className="text-sm font-medium text-gray-500">Options:</p>
+                        <p className="text-sm font-medium text-slate-500 dark:text-slate-400">Options:</p>
                         <ul className="list-disc list-inside space-y-1 mt-1">
                             {generatedQuiz.options.map((opt, i) => (
-                                <li key={i} className={`text-gray-700 ${opt === generatedQuiz.correctAnswer ? 'font-bold text-green-600' : ''}`}>
+                                <li key={i} className={`text-slate-700 dark:text-slate-300 ${opt === generatedQuiz.correctAnswer ? 'font-bold text-green-600 dark:text-green-400' : ''}`}>
                                     {opt} {opt === generatedQuiz.correctAnswer && '(Correct)'}
                                 </li>
                             ))}
                         </ul>
                     </div>
                     <div className="pt-4 flex justify-end space-x-3">
-                        <button onClick={handleGenerateQuiz} disabled={isGenerating} className="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:bg-gray-100">
+                        <button onClick={handleGenerateQuiz} disabled={isGenerating} className="bg-white dark:bg-slate-700 py-2 px-4 border border-slate-300 dark:border-slate-500 rounded-md shadow-sm text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-600 disabled:bg-slate-100">
                            {isGenerating ? 'Generating...' : 'Generate Another'}
                         </button>
                         <button onClick={handleAddGeneratedQuiz} className="bg-green-600 py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white hover:bg-green-700">

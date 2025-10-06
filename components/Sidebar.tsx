@@ -1,14 +1,10 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { DashboardIcon, SettingsIcon, LogoutIcon, AppManagementIcon, UsersIcon, QuizIcon, TransactionsIcon, LeaderboardIcon, CalculatorIcon } from './icons/IconComponents';
+import { DashboardIcon, SettingsIcon, AppManagementIcon, UsersIcon, QuizIcon, TransactionsIcon, LeaderboardIcon, CalculatorIcon } from './icons/IconComponents';
 
-interface SidebarProps {
-  onLogout: () => void;
-}
-
-const Sidebar: React.FC<SidebarProps> = ({ onLogout }) => {
-  const navLinkClasses = "flex items-center px-4 py-3 text-gray-200 hover:bg-primary-700 rounded-lg transition-colors duration-200";
-  const activeLinkClasses = "bg-primary-700 font-semibold";
+const Sidebar: React.FC = () => {
+  const navLinkClasses = "flex items-center px-4 py-3 text-slate-300 hover:bg-slate-700/50 hover:text-white rounded-lg transition-colors duration-200";
+  const activeLinkClasses = "bg-primary-600/80 text-white font-semibold shadow-inner";
 
   const links = [
     { to: "/", icon: <DashboardIcon />, label: "Dashboard" },
@@ -22,10 +18,12 @@ const Sidebar: React.FC<SidebarProps> = ({ onLogout }) => {
   ];
 
   return (
-    <div className="flex flex-col w-64 bg-primary-900 text-white h-full p-4 shadow-lg">
+    <div className="hidden md:flex flex-col w-64 bg-slate-900 text-white h-full p-4 shadow-2xl">
       <div className="flex items-center mb-10 px-2">
-        <svg className="w-10 h-10 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v11.494m-9-5.747h18"></path><path d="M9.75 6.253L3 9.5m18 0l-6.75-3.247M21 12l-6.75 3.247M3 12l6.75 3.247m0 0V21.5"></path></svg>
-        <h1 className="text-2xl font-bold ml-3">Student Helper</h1>
+        <svg className="w-10 h-10 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l-3 4 3 4m-2-4h4m5 10l-3 4 3 4m-2-4h4M5 11l3-4-3-4m2 4H3"></path>
+        </svg>
+        <h1 className="text-2xl font-bold ml-3 bg-gradient-to-r from-white to-slate-400 text-transparent bg-clip-text">Student Helper</h1>
       </div>
       <nav className="flex-1 space-y-2">
         {links.map(link => (
@@ -40,12 +38,6 @@ const Sidebar: React.FC<SidebarProps> = ({ onLogout }) => {
           </NavLink>
         ))}
       </nav>
-      <div className="mt-auto">
-        <button onClick={onLogout} className={`${navLinkClasses} w-full text-left`}>
-          <LogoutIcon />
-          <span className="ml-4">Logout</span>
-        </button>
-      </div>
     </div>
   );
 };
